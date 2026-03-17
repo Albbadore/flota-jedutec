@@ -1,6 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
 import { supabase } from "@/integrations/supabase/externalClient";
-import logoUrbexcon from "@/assets/logo-urbexcon.png";
 import { useRole } from "@/contexts/RoleContext";
 import { RoleSwitcher } from "@/components/RoleSwitcher";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -549,7 +548,7 @@ const Facturas = () => {
         <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-4 shrink-0">
-              <img src={logoUrbexcon} alt="URBEXCON" className="h-10 sm:h-12 object-contain" />
+              <div className="text-2xl font-bold text-primary">Gestión Flota</div>
             </div>
             <div className="flex items-center gap-1 sm:gap-2 flex-wrap justify-end">
               <a href="/" className="px-3 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary-foreground/10 rounded-md transition-colors">

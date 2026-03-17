@@ -488,7 +488,7 @@ export type Database = {
         }
         Relationships: []
       }
-      urbexcon_registros_asistencia: {
+      flota_general_registros_asistencia: {
         Row: {
           ausente: boolean
           created_at: string
@@ -530,17 +530,17 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "urbexcon_registros_asistencia_trabajador_externo_id_fkey"
+            foreignKeyName: "flota_general_registros_asistencia_trabajador_externo_id_fkey"
             columns: ["trabajador_externo_id"]
             isOneToOne: false
-            referencedRelation: "urbexcon_trabajadores_externos"
+            referencedRelation: "flota_general_trabajadores_externos"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "urbexcon_registros_asistencia_trabajador_propio_id_fkey"
+            foreignKeyName: "flota_general_registros_asistencia_trabajador_propio_id_fkey"
             columns: ["trabajador_propio_id"]
             isOneToOne: false
-            referencedRelation: "urbexcon_trabajadores_propios"
+            referencedRelation: "flota_general_trabajadores_propios"
             referencedColumns: ["id"]
           },
         ]
@@ -581,7 +581,7 @@ export type Database = {
         }
         Relationships: []
       }
-      urbexcon_trabajadores_externos: {
+      flota_general_trabajadores_externos: {
         Row: {
           created_at: string
           empresa: string
@@ -608,7 +608,7 @@ export type Database = {
         }
         Relationships: []
       }
-      urbexcon_trabajadores_propios: {
+      flota_general_trabajadores_propios: {
         Row: {
           created_at: string
           id: string
