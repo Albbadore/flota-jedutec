@@ -1,9 +1,9 @@
 
 -- Add horas_espera to albaranes
-ALTER TABLE public."Urbexcon_albaranes" ADD COLUMN IF NOT EXISTS horas_espera numeric DEFAULT NULL;
+ALTER TABLE public."flota_general_albaranes" ADD COLUMN IF NOT EXISTS horas_espera numeric DEFAULT NULL;
 
 -- Prices table: origin/destination -> price
-CREATE TABLE IF NOT EXISTS public."Urbexcon_precios" (
+CREATE TABLE IF NOT EXISTS public."flota_general_precios" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   origen text NOT NULL,
   destino text NOT NULL,
@@ -14,15 +14,15 @@ CREATE TABLE IF NOT EXISTS public."Urbexcon_precios" (
   UNIQUE(origen, destino)
 );
 
-ALTER TABLE public."Urbexcon_precios" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."flota_general_precios" ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Lectura pública Urbexcon_precios" ON public."Urbexcon_precios" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_precios" ON public."Urbexcon_precios" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_precios" ON public."Urbexcon_precios" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_precios" ON public."Urbexcon_precios" FOR DELETE USING (true);
+CREATE POLICY "Lectura pública flota_general_precios" ON public."flota_general_precios" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_precios" ON public."flota_general_precios" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_precios" ON public."flota_general_precios" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_precios" ON public."flota_general_precios" FOR DELETE USING (true);
 
 -- Invoices table
-CREATE TABLE IF NOT EXISTS public."Urbexcon_facturas" (
+CREATE TABLE IF NOT EXISTS public."flota_general_facturas" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   numero_factura text NOT NULL UNIQUE,
   cliente_id uuid NOT NULL,
@@ -36,17 +36,17 @@ CREATE TABLE IF NOT EXISTS public."Urbexcon_facturas" (
   UNIQUE(cliente_id, mes, anio)
 );
 
-ALTER TABLE public."Urbexcon_facturas" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."flota_general_facturas" ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Lectura pública Urbexcon_facturas" ON public."Urbexcon_facturas" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_facturas" ON public."Urbexcon_facturas" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_facturas" ON public."Urbexcon_facturas" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_facturas" ON public."Urbexcon_facturas" FOR DELETE USING (true);
+CREATE POLICY "Lectura pública flota_general_facturas" ON public."flota_general_facturas" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_facturas" ON public."flota_general_facturas" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_facturas" ON public."flota_general_facturas" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_facturas" ON public."flota_general_facturas" FOR DELETE USING (true);
 
 -- Invoice line items
-CREATE TABLE IF NOT EXISTS public."Urbexcon_factura_lineas" (
+CREATE TABLE IF NOT EXISTS public."flota_general_factura_lineas" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  factura_id uuid NOT NULL REFERENCES public."Urbexcon_facturas"(id) ON DELETE CASCADE,
+  factura_id uuid NOT NULL REFERENCES public."flota_general_facturas"(id) ON DELETE CASCADE,
   albaran_id uuid NOT NULL,
   descripcion text NOT NULL,
   precio_unitario numeric NOT NULL DEFAULT 0,
@@ -56,12 +56,12 @@ CREATE TABLE IF NOT EXISTS public."Urbexcon_factura_lineas" (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
-ALTER TABLE public."Urbexcon_factura_lineas" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."flota_general_factura_lineas" ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Lectura pública Urbexcon_factura_lineas" ON public."Urbexcon_factura_lineas" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_factura_lineas" ON public."Urbexcon_factura_lineas" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_factura_lineas" ON public."Urbexcon_factura_lineas" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_factura_lineas" ON public."Urbexcon_factura_lineas" FOR DELETE USING (true);
+CREATE POLICY "Lectura pública flota_general_factura_lineas" ON public."flota_general_factura_lineas" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_factura_lineas" ON public."flota_general_factura_lineas" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_factura_lineas" ON public."flota_general_factura_lineas" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_factura_lineas" ON public."flota_general_factura_lineas" FOR DELETE USING (true);
 
 -- Function to generate invoice number
 CREATE OR REPLACE FUNCTION public.generate_factura_number(p_anio integer)
@@ -75,7 +75,7 @@ BEGIN
     (split_part(numero_factura, '/', 1))::integer
   ), 0) + 1
   INTO next_num
-  FROM public."Urbexcon_facturas"
+  FROM public."flota_general_facturas"
   WHERE anio = p_anio;
   
   RETURN next_num || '/' || p_anio;

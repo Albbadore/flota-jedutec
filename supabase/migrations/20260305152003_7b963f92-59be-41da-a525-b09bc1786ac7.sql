@@ -1,6 +1,6 @@
 
--- 1. Urbexcon_clientes
-CREATE TABLE public."Urbexcon_clientes" (
+-- 1. flota_general_clientes
+CREATE TABLE public."flota_general_clientes" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   nombre text NOT NULL,
   cif text,
@@ -9,35 +9,35 @@ CREATE TABLE public."Urbexcon_clientes" (
   direccion text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_clientes" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_clientes" ON public."Urbexcon_clientes" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_clientes" ON public."Urbexcon_clientes" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_clientes" ON public."Urbexcon_clientes" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_clientes" ON public."Urbexcon_clientes" FOR DELETE USING (true);
+ALTER TABLE public."flota_general_clientes" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_clientes" ON public."flota_general_clientes" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_clientes" ON public."flota_general_clientes" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_clientes" ON public."flota_general_clientes" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_clientes" ON public."flota_general_clientes" FOR DELETE USING (true);
 
--- 2. Urbexcon_obras
-CREATE TABLE public."Urbexcon_obras" (
+-- 2. flota_general_obras
+CREATE TABLE public."flota_general_obras" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   nombre text NOT NULL,
-  cliente_id uuid REFERENCES public."Urbexcon_clientes"(id) ON DELETE CASCADE NOT NULL,
+  cliente_id uuid REFERENCES public."flota_general_clientes"(id) ON DELETE CASCADE NOT NULL,
   direccion text,
   codigo_oferta text,
   email_contacto text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_obras" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_obras" ON public."Urbexcon_obras" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_obras" ON public."Urbexcon_obras" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_obras" ON public."Urbexcon_obras" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_obras" ON public."Urbexcon_obras" FOR DELETE USING (true);
+ALTER TABLE public."flota_general_obras" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_obras" ON public."flota_general_obras" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_obras" ON public."flota_general_obras" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_obras" ON public."flota_general_obras" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_obras" ON public."flota_general_obras" FOR DELETE USING (true);
 
--- 3. Urbexcon_albaranes
-CREATE TABLE public."Urbexcon_albaranes" (
+-- 3. flota_general_albaranes
+CREATE TABLE public."flota_general_albaranes" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   numero_albaran text NOT NULL DEFAULT ('ALB-' || to_char(now(), 'YYYYMMDD-HH24MISS')),
   fecha_albaran date NOT NULL DEFAULT CURRENT_DATE,
-  cliente_id uuid REFERENCES public."Urbexcon_clientes"(id) ON DELETE SET NULL,
-  obra_id uuid REFERENCES public."Urbexcon_obras"(id) ON DELETE SET NULL,
+  cliente_id uuid REFERENCES public."flota_general_clientes"(id) ON DELETE SET NULL,
+  obra_id uuid REFERENCES public."flota_general_obras"(id) ON DELETE SET NULL,
   direccion_cliente text,
   nif_cliente text,
   nombre_conductor text,
@@ -61,14 +61,14 @@ CREATE TABLE public."Urbexcon_albaranes" (
   enviado boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_albaranes" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_albaranes" ON public."Urbexcon_albaranes" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_albaranes" ON public."Urbexcon_albaranes" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_albaranes" ON public."Urbexcon_albaranes" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_albaranes" ON public."Urbexcon_albaranes" FOR DELETE USING (true);
+ALTER TABLE public."flota_general_albaranes" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_albaranes" ON public."flota_general_albaranes" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_albaranes" ON public."flota_general_albaranes" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_albaranes" ON public."flota_general_albaranes" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_albaranes" ON public."flota_general_albaranes" FOR DELETE USING (true);
 
--- 4. Urbexcon_vehiculos
-CREATE TABLE public."Urbexcon_vehiculos" (
+-- 4. flota_general_vehiculos
+CREATE TABLE public."flota_general_vehiculos" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   matricula text NOT NULL UNIQUE,
   tipo text NOT NULL DEFAULT 'Camión',
@@ -76,16 +76,16 @@ CREATE TABLE public."Urbexcon_vehiculos" (
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_vehiculos" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_vehiculos" ON public."Urbexcon_vehiculos" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_vehiculos" ON public."Urbexcon_vehiculos" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_vehiculos" ON public."Urbexcon_vehiculos" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_vehiculos" ON public."Urbexcon_vehiculos" FOR DELETE USING (true);
+ALTER TABLE public."flota_general_vehiculos" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_vehiculos" ON public."flota_general_vehiculos" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_vehiculos" ON public."flota_general_vehiculos" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_vehiculos" ON public."flota_general_vehiculos" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_vehiculos" ON public."flota_general_vehiculos" FOR DELETE USING (true);
 
--- 5. Urbexcon_mantenimientos
-CREATE TABLE public."Urbexcon_mantenimientos" (
+-- 5. flota_general_mantenimientos
+CREATE TABLE public."flota_general_mantenimientos" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  vehiculo_id uuid REFERENCES public."Urbexcon_vehiculos"(id) ON DELETE CASCADE NOT NULL,
+  vehiculo_id uuid REFERENCES public."flota_general_vehiculos"(id) ON DELETE CASCADE NOT NULL,
   tipo text NOT NULL,
   fecha date NOT NULL,
   km integer,
@@ -94,28 +94,28 @@ CREATE TABLE public."Urbexcon_mantenimientos" (
   proxima_fecha date,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_mantenimientos" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_mantenimientos" ON public."Urbexcon_mantenimientos" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_mantenimientos" ON public."Urbexcon_mantenimientos" FOR INSERT WITH CHECK (true);
-CREATE POLICY "Actualizar Urbexcon_mantenimientos" ON public."Urbexcon_mantenimientos" FOR UPDATE USING (true);
-CREATE POLICY "Eliminar Urbexcon_mantenimientos" ON public."Urbexcon_mantenimientos" FOR DELETE USING (true);
+ALTER TABLE public."flota_general_mantenimientos" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_mantenimientos" ON public."flota_general_mantenimientos" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_mantenimientos" ON public."flota_general_mantenimientos" FOR INSERT WITH CHECK (true);
+CREATE POLICY "Actualizar flota_general_mantenimientos" ON public."flota_general_mantenimientos" FOR UPDATE USING (true);
+CREATE POLICY "Eliminar flota_general_mantenimientos" ON public."flota_general_mantenimientos" FOR DELETE USING (true);
 
--- 6. Urbexcon_tipos_revision_custom
-CREATE TABLE public."Urbexcon_tipos_revision_custom" (
+-- 6. flota_general_tipos_revision_custom
+CREATE TABLE public."flota_general_tipos_revision_custom" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   nombre text NOT NULL UNIQUE,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_tipos_revision_custom" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_tipos_revision_custom" ON public."Urbexcon_tipos_revision_custom" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_tipos_revision_custom" ON public."Urbexcon_tipos_revision_custom" FOR INSERT WITH CHECK (true);
+ALTER TABLE public."flota_general_tipos_revision_custom" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_tipos_revision_custom" ON public."flota_general_tipos_revision_custom" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_tipos_revision_custom" ON public."flota_general_tipos_revision_custom" FOR INSERT WITH CHECK (true);
 
--- 7. Urbexcon_tipos_vehiculo_custom
-CREATE TABLE public."Urbexcon_tipos_vehiculo_custom" (
+-- 7. flota_general_tipos_vehiculo_custom
+CREATE TABLE public."flota_general_tipos_vehiculo_custom" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   nombre text NOT NULL UNIQUE,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-ALTER TABLE public."Urbexcon_tipos_vehiculo_custom" ENABLE ROW LEVEL SECURITY;
-CREATE POLICY "Lectura pública Urbexcon_tipos_vehiculo_custom" ON public."Urbexcon_tipos_vehiculo_custom" FOR SELECT USING (true);
-CREATE POLICY "Insertar Urbexcon_tipos_vehiculo_custom" ON public."Urbexcon_tipos_vehiculo_custom" FOR INSERT WITH CHECK (true);
+ALTER TABLE public."flota_general_tipos_vehiculo_custom" ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Lectura pública flota_general_tipos_vehiculo_custom" ON public."flota_general_tipos_vehiculo_custom" FOR SELECT USING (true);
+CREATE POLICY "Insertar flota_general_tipos_vehiculo_custom" ON public."flota_general_tipos_vehiculo_custom" FOR INSERT WITH CHECK (true);

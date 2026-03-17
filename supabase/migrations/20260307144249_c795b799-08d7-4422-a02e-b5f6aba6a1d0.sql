@@ -18,7 +18,7 @@ BEGIN
     END
   ), 0) + 1
   INTO next_num
-  FROM public."Urbexcon_albaranes"
+  FROM public."flota_general_albaranes"
   WHERE numero_albaran LIKE date_prefix || '_%';
   
   RETURN date_prefix || '_' || next_num;
@@ -26,5 +26,5 @@ END;
 $$;
 
 -- Update default to use the new function
-ALTER TABLE public."Urbexcon_albaranes" 
+ALTER TABLE public."flota_general_albaranes" 
 ALTER COLUMN numero_albaran SET DEFAULT public.generate_albaran_number();

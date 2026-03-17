@@ -1,1 +1,1 @@
-ALTER TABLE public."Urbexcon_facturas" DROP CONSTRAINT IF EXISTS "Urbexcon_facturas_cliente_id_mes_anio_key";
+ALTER TABLE public."flota_general_facturas" DROP CONSTRAINT IF EXISTS "flota_general_facturas_cliente_id_mes_anio_key";

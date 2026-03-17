@@ -1,1 +1,1 @@
-ALTER TABLE public."Urbexcon_albaranes" ADD COLUMN material text;
+ALTER TABLE public."flota_general_albaranes" ADD COLUMN material text;

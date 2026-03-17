@@ -1,5 +1,5 @@
 
-CREATE TABLE public."Urbexcon_catalogo" (
+CREATE TABLE public."flota_general_catalogo" (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   tipo text NOT NULL,
   valor text NOT NULL,
@@ -7,8 +7,8 @@ CREATE TABLE public."Urbexcon_catalogo" (
   UNIQUE(tipo, valor)
 );
 
-ALTER TABLE public."Urbexcon_catalogo" ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public."flota_general_catalogo" ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Lectura pública Urbexcon_catalogo" ON public."Urbexcon_catalogo" FOR SELECT TO public USING (true);
-CREATE POLICY "Insertar Urbexcon_catalogo" ON public."Urbexcon_catalogo" FOR INSERT TO public WITH CHECK (true);
-CREATE POLICY "Eliminar Urbexcon_catalogo" ON public."Urbexcon_catalogo" FOR DELETE TO public USING (true);
+CREATE POLICY "Lectura pública flota_general_catalogo" ON public."flota_general_catalogo" FOR SELECT TO public USING (true);
+CREATE POLICY "Insertar flota_general_catalogo" ON public."flota_general_catalogo" FOR INSERT TO public WITH CHECK (true);
+CREATE POLICY "Eliminar flota_general_catalogo" ON public."flota_general_catalogo" FOR DELETE TO public USING (true);
