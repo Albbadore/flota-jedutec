@@ -1,0 +1,1 @@
+ALTER TABLE public."Urbexcon_albaranes" ADD COLUMN material text;
