@@ -25,8 +25,8 @@ interface AlbaranData {
   kg_transportados: number;
   observaciones: string;
   firma_base64: string;
-  Urbexcon_clientes: { nombre: string; email: string };
-  Urbexcon_obras: { nombre: string };
+  flota_general_clientes: { nombre: string; email: string };
+  flota_general_obras: { nombre: string };
 }
 
 function generateAlbaranPDF(albaran: AlbaranData): Uint8Array {
@@ -39,8 +39,8 @@ function generateAlbaranPDF(albaran: AlbaranData): Uint8Array {
   doc.setFontSize(14);
   doc.text("DATOS DEL CLIENTE:", 20, 75);
   doc.setFontSize(11);
-  doc.text(`Cliente: ${albaran.Urbexcon_clientes.nombre}`, 20, 85);
-  doc.text(`Obra: ${albaran.Urbexcon_obras.nombre}`, 20, 95);
+  doc.text(`Cliente: ${albaran.flota_general_clientes.nombre}`, 20, 85);
+  doc.text(`Obra: ${albaran.flota_general_obras.nombre}`, 20, 95);
   doc.setFontSize(14);
   doc.text("DATOS DEL TRANSPORTE:", 20, 115);
   doc.setFontSize(11);
@@ -77,8 +77,8 @@ const handler = async (req: Request): Promise<Response> => {
     const { albaranId } = await req.json();
     if (!albaranId) throw new Error("ID del albarán es requerido");
     const { data: albaran, error: albaranError } = await supabase
-      .from('Urbexcon_albaranes')
-      .select(`*, Urbexcon_clientes (nombre, email), Urbexcon_obras (nombre)`)
+      .from('flota_general_albaranes')
+      .select(`*, flota_general_clientes (nombre, email), flota_general_obras (nombre)`)
       .eq('id', albaranId)
       .single();
     if (albaranError) throw new Error("Error al obtener el albarán: " + albaranError.message);
@@ -88,13 +88,13 @@ const handler = async (req: Request): Promise<Response> => {
     const pdfBase64 = btoa(String.fromCharCode(...pdfBuffer));
     const emailResponse = await resend.emails.send({
       from: "Albaranes <onboarding@resend.dev>",
-      to: [albaran.Urbexcon_clientes.email],
-      subject: `Albarán ${albaran.numero_albaran} - ${albaran.Urbexcon_clientes.nombre}`,
-      html: `<h2>Nuevo Albarán de Transporte</h2><p><strong>Número:</strong> ${albaran.numero_albaran}</p><p><strong>Cliente:</strong> ${albaran.Urbexcon_clientes.nombre}</p><p><strong>Obra:</strong> ${albaran.Urbexcon_obras.nombre}</p><p><strong>Fecha:</strong> ${new Date(albaran.fecha_albaran).toLocaleDateString('es-ES')}</p><p><strong>Matrícula:</strong> ${albaran.matricula_camion}</p><p><strong>Origen:</strong> ${albaran.origen}</p><p><strong>Destino:</strong> ${albaran.destino}</p><p><strong>Kg Transportados:</strong> ${albaran.kg_transportados}</p>${albaran.observaciones ? `<p><strong>Observaciones:</strong> ${albaran.observaciones}</p>` : ''}<p>Adjunto encontrarás el albarán firmado en formato PDF.</p>`,
+      to: [albaran.flota_general_clientes.email],
+      subject: `Albarán ${albaran.numero_albaran} - ${albaran.flota_general_clientes.nombre}`,
+      html: `<h2>Nuevo Albarán de Transporte</h2><p><strong>Número:</strong> ${albaran.numero_albaran}</p><p><strong>Cliente:</strong> ${albaran.flota_general_clientes.nombre}</p><p><strong>Obra:</strong> ${albaran.flota_general_obras.nombre}</p><p><strong>Fecha:</strong> ${new Date(albaran.fecha_albaran).toLocaleDateString('es-ES')}</p><p><strong>Matrícula:</strong> ${albaran.matricula_camion}</p><p><strong>Origen:</strong> ${albaran.origen}</p><p><strong>Destino:</strong> ${albaran.destino}</p><p><strong>Kg Transportados:</strong> ${albaran.kg_transportados}</p>${albaran.observaciones ? `<p><strong>Observaciones:</strong> ${albaran.observaciones}</p>` : ''}<p>Adjunto encontrarás el albarán firmado en formato PDF.</p>`,
       attachments: [{ filename: `albaran_${albaran.numero_albaran}.pdf`, content: pdfBase64, content_type: 'application/pdf' }],
     });
     if (emailResponse.error) throw new Error("Error al enviar el email: " + emailResponse.error.message);
-    await supabase.from('Urbexcon_albaranes').update({ enviado: true }).eq('id', albaranId);
+    await supabase.from('flota_general_albaranes').update({ enviado: true }).eq('id', albaranId);
     return new Response(JSON.stringify({ success: true, message: "Albarán enviado correctamente", emailId: emailResponse.data?.id }), { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } });
   } catch (error: any) {
     return new Response(JSON.stringify({ error: error.message, success: false }), { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } });
