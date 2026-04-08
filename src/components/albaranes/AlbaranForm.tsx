@@ -103,7 +103,7 @@ export function AlbaranForm({ albaran, onClose }: AlbaranFormProps) {
     addEntry("material", data.material);
     for (const entry of entries) {
       await cloudSupabase
-        .from("flota_general_catalogo")
+        .from("jedutec_catalogo")
         .upsert(entry, { onConflict: "tipo,valor", ignoreDuplicates: true });
     }
   };
@@ -125,13 +125,13 @@ export function AlbaranForm({ albaran, onClose }: AlbaranFormProps) {
   }, [selectedClienteId]);
 
   const fetchClientes = async () => {
-    const { data } = await supabase.from('flota_general_clientes' as any).select('id, nombre, direccion, telefono, email').order('nombre') as any;
+    const { data } = await supabase.from('jedutec_clientes' as any).select('id, nombre, direccion, telefono, email').order('nombre') as any;
     setClientes(data || []);
   };
 
   const fetchObrasByCliente = async (clienteId: string) => {
     const { data } = await supabase
-      .from('flota_general_obras' as any)
+      .from('jedutec_obras' as any)
       .select('id, nombre, direccion')
       .eq('cliente_id', clienteId)
       .order('nombre') as any;
@@ -220,7 +220,7 @@ export function AlbaranForm({ albaran, onClose }: AlbaranFormProps) {
       if (albaran) {
         albaranData.numero_albaran = albaran.numero_albaran;
         const { error } = await (supabase
-          .from('flota_general_albaranes' as any)
+          .from('jedutec_albaranes' as any)
           .update(albaranData) as any)
           .eq('id', albaran.id);
         if (error) throw error;
@@ -234,7 +234,7 @@ export function AlbaranForm({ albaran, onClose }: AlbaranFormProps) {
 
         // Try to get next number from existing albaranes
         const { data: existingAlbs } = await supabase
-          .from('flota_general_albaranes' as any)
+          .from('jedutec_albaranes' as any)
           .select('numero_albaran')
           .like('numero_albaran', `${datePrefix}_%`) as any;
 
@@ -247,7 +247,7 @@ export function AlbaranForm({ albaran, onClose }: AlbaranFormProps) {
         const numeroAlbaran = `${datePrefix}_${maxNum + 1}`;
 
         const { error } = await (supabase
-          .from('flota_general_albaranes' as any)
+          .from('jedutec_albaranes' as any)
           .insert({
             ...albaranData,
             id: newAlbaranId,

@@ -122,7 +122,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_albaranes: {
+      jedutec_albaranes: {
         Row: {
           cantidad: number | null
           cliente_id: string | null
@@ -224,22 +224,22 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "flota_general_albaranes_cliente_id_fkey"
+            foreignKeyName: "jedutec_albaranes_cliente_id_fkey"
             columns: ["cliente_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_clientes"
+            referencedRelation: "jedutec_clientes"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "flota_general_albaranes_obra_id_fkey"
+            foreignKeyName: "jedutec_albaranes_obra_id_fkey"
             columns: ["obra_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_obras"
+            referencedRelation: "jedutec_obras"
             referencedColumns: ["id"]
           },
         ]
       }
-      flota_general_catalogo: {
+      jedutec_catalogo: {
         Row: {
           created_at: string
           id: string
@@ -260,7 +260,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_clientes: {
+      jedutec_clientes: {
         Row: {
           cif: string | null
           created_at: string
@@ -290,7 +290,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_factura_lineas: {
+      jedutec_factura_lineas: {
         Row: {
           albaran_id: string
           cantidad: number
@@ -326,15 +326,15 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "flota_general_factura_lineas_factura_id_fkey"
+            foreignKeyName: "jedutec_factura_lineas_factura_id_fkey"
             columns: ["factura_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_facturas"
+            referencedRelation: "jedutec_facturas"
             referencedColumns: ["id"]
           },
         ]
       }
-      flota_general_facturas: {
+      jedutec_facturas: {
         Row: {
           anio: number
           base_imponible: number
@@ -373,7 +373,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_mantenimientos: {
+      jedutec_mantenimientos: {
         Row: {
           created_at: string
           descripcion: string | null
@@ -409,15 +409,15 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "flota_general_mantenimientos_vehiculo_id_fkey"
+            foreignKeyName: "jedutec_mantenimientos_vehiculo_id_fkey"
             columns: ["vehiculo_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_vehiculos"
+            referencedRelation: "jedutec_vehiculos"
             referencedColumns: ["id"]
           },
         ]
       }
-      flota_general_obras: {
+      jedutec_obras: {
         Row: {
           cliente_id: string
           codigo_oferta: string | null
@@ -447,15 +447,15 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "flota_general_obras_cliente_id_fkey"
+            foreignKeyName: "jedutec_obras_cliente_id_fkey"
             columns: ["cliente_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_clientes"
+            referencedRelation: "jedutec_clientes"
             referencedColumns: ["id"]
           },
         ]
       }
-      flota_general_precios: {
+      jedutec_precios: {
         Row: {
           created_at: string
           destino: string
@@ -488,7 +488,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_registros_asistencia: {
+      jedutec_registros_asistencia: {
         Row: {
           ausente: boolean
           created_at: string
@@ -530,22 +530,22 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "flota_general_registros_asistencia_trabajador_externo_id_fkey"
+            foreignKeyName: "jedutec_registros_asistencia_trabajador_externo_id_fkey"
             columns: ["trabajador_externo_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_trabajadores_externos"
+            referencedRelation: "jedutec_trabajadores_externos"
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "flota_general_registros_asistencia_trabajador_propio_id_fkey"
+            foreignKeyName: "jedutec_registros_asistencia_trabajador_propio_id_fkey"
             columns: ["trabajador_propio_id"]
             isOneToOne: false
-            referencedRelation: "flota_general_trabajadores_propios"
+            referencedRelation: "jedutec_trabajadores_propios"
             referencedColumns: ["id"]
           },
         ]
       }
-      flota_general_tipos_revision_custom: {
+      jedutec_tipos_revision_custom: {
         Row: {
           created_at: string
           id: string
@@ -563,7 +563,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_tipos_vehiculo_custom: {
+      jedutec_tipos_vehiculo_custom: {
         Row: {
           created_at: string
           id: string
@@ -581,7 +581,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_trabajadores_externos: {
+      jedutec_trabajadores_externos: {
         Row: {
           created_at: string
           empresa: string
@@ -608,7 +608,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_trabajadores_propios: {
+      jedutec_trabajadores_propios: {
         Row: {
           created_at: string
           id: string
@@ -632,7 +632,7 @@ export type Database = {
         }
         Relationships: []
       }
-      flota_general_vehiculos: {
+      jedutec_vehiculos: {
         Row: {
           created_at: string
           id: string

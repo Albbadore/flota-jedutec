@@ -11,6 +11,7 @@ import Albaranes from "./pages/Albaranes";
 import Flota from "./pages/Flota";
 import VehiculoPerfil from "./pages/VehiculoPerfil";
 import Facturas from "./pages/Facturas";
+import AlquilerCubas from "./pages/AlquilerCubas";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/flota" element={<Flota />} />
             <Route path="/flota/:id" element={<VehiculoPerfil />} />
             <Route path="/facturas" element={<Facturas />} />
+            <Route path="/cubas" element={<AlquilerCubas />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

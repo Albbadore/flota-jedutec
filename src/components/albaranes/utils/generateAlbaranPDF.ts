@@ -1,4 +1,13 @@
 import jsPDF from "jspdf";
+import logoJedutecBase64 from "@/assets/logo-jedutec-b64";
+
+// Datos corporativos Jedutec
+const EMPRESA = {
+  nombre:    "JEDUTEC TRANSPORTES Y EXCAVACIONES S.L.",
+  direccion: "C/ Ayllones, 5A  ·  C.P. 11620 – Jédula – Arcos de la Frontera, Cádiz",
+  telefono:  "Telf.: 956 722 123  –  650 912 175",
+  email:     "info@jedutec.com  ·  CIF: B11834728",
+};
 
 interface AlbaranData {
   numero_albaran: string;
@@ -14,54 +23,60 @@ interface AlbaranData {
   descripcion_servicio?: string | null;
   observaciones?: string | null;
   firma_base64?: string | null;
-  flota_general_clientes?: { nombre: string; direccion?: string | null; telefono?: string | null };
-  flota_general_obras?: { nombre: string; direccion?: string | null };
+  jedutec_clientes?: { nombre: string; direccion?: string | null; telefono?: string | null };
+  jedutec_obras?: { nombre: string; direccion?: string | null };
 }
 
-const DARK_COLOR: [number, number, number] = [30, 30, 30];
-const RED_COLOR: [number, number, number] = [210, 70, 50];
+// Jedutec green #257700
+const DARK_COLOR: [number, number, number]  = [30, 30, 30];
+const GREEN_COLOR: [number, number, number] = [37, 119, 0];
 
 export function generateAlbaranPDF(albaran: AlbaranData): jsPDF {
   const doc = new jsPDF();
-  const pageWidth = 210;
-  const leftMargin = 15;
-  const rightMargin = 195;
+  const pageWidth    = 210;
+  const leftMargin   = 15;
+  const rightMargin  = 195;
   const contentWidth = rightMargin - leftMargin;
 
   // === HEADER ===
-  // Logo placeholder box
-  doc.setDrawColor(180, 180, 180);
-  doc.setLineWidth(0.5);
-  doc.rect(leftMargin, 8, 50, 20);
-  doc.setFontSize(8);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(150, 150, 150);
-  doc.text("Su Logo / Sus Datos", leftMargin + 25, 19, { align: "center" });
+  // Logo Jedutec (ajustado al area 48x24mm)
+  try {
+    doc.addImage(logoJedutecBase64, "PNG", leftMargin, 6, 48, 24);
+  } catch {
+    // Fallback: texto si falla la imagen
+    doc.setFontSize(11);
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(...GREEN_COLOR);
+    doc.text("JEDUTEC", leftMargin, 18);
+  }
 
-  // Company info placeholder - right side
-  doc.setFontSize(7);
-  doc.setFont("helvetica", "normal");
+  // Datos empresa - lado derecho
+  doc.setFontSize(7.5);
+  doc.setFont("helvetica", "bold");
   doc.setTextColor(...DARK_COLOR);
-  doc.text("Sus Datos de Empresa", rightMargin, 10, { align: "right" });
-  doc.text("Sus Datos de Contacto", rightMargin, 15, { align: "right" });
-  doc.text("Su Email de Empresa", rightMargin, 20, { align: "right" });
+  doc.text(EMPRESA.nombre, rightMargin, 10, { align: "right" });
 
-  // Albaran number - top right, large
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7);
+  doc.text(EMPRESA.direccion, rightMargin, 15, { align: "right" });
+  doc.text(EMPRESA.telefono,  rightMargin, 20, { align: "right" });
+  doc.text(EMPRESA.email,     rightMargin, 25, { align: "right" });
+
+  // Número de albarán — grande, en verde
   doc.setFontSize(18);
   doc.setFont("helvetica", "bold");
-  doc.setTextColor(...RED_COLOR);
-  doc.text(albaran.numero_albaran, rightMargin, 32, { align: "right" });
+  doc.setTextColor(...GREEN_COLOR);
+  doc.text(albaran.numero_albaran, rightMargin, 36, { align: "right" });
 
-  // Separator line
+  // Separador
   doc.setDrawColor(...DARK_COLOR);
   doc.setLineWidth(0.5);
-  doc.line(leftMargin, 38, rightMargin, 38);
+  doc.line(leftMargin, 40, rightMargin, 40);
 
-  let yPos = 44;
+  let yPos = 47;
   const lineHeight = 8;
-  const labelWidth = 35;
 
-  // Helper to draw a field row
+  // Helper para dibujar campo con etiqueta + subrayado
   const drawField = (label: string, value: string, x: number, y: number, width: number) => {
     doc.setFontSize(8);
     doc.setFont("helvetica", "bold");
@@ -72,31 +87,27 @@ export function generateAlbaranPDF(albaran: AlbaranData): jsPDF {
     const labelW = doc.getTextWidth(label + ": ");
     doc.text(value || "", x + labelW + 1, y);
 
-    // Underline
     doc.setDrawColor(180, 180, 180);
     doc.setLineWidth(0.2);
     doc.line(x + labelW + 1, y + 1, x + width, y + 1);
   };
 
-  // Row 1: CLIENTE | MATRÍCULA | FECHA
-  drawField("CLIENTE", albaran.flota_general_clientes?.nombre || "", leftMargin, yPos, leftMargin + 80);
-  drawField("MATRÍCULA", albaran.matricula_camion || "", 100, yPos, 150);
-  drawField("FECHA", new Date(albaran.fecha_albaran).toLocaleDateString('es-ES'), 155, yPos, rightMargin);
-
+  // Fila 1: CLIENTE | MATRÍCULA | FECHA
+  drawField("CLIENTE",   albaran.jedutec_clientes?.nombre || "",                                          leftMargin, yPos, leftMargin + 80);
+  drawField("MATRÍCULA", albaran.matricula_camion || "",                                                  100, yPos, 150);
+  drawField("FECHA",     new Date(albaran.fecha_albaran).toLocaleDateString("es-ES"), 155, yPos, rightMargin);
   yPos += lineHeight + 2;
 
-  // Row 2: OBRA
-  drawField("OBRA", albaran.flota_general_obras?.nombre || "", leftMargin, yPos, rightMargin);
-
+  // Fila 2: OBRA
+  drawField("OBRA", albaran.jedutec_obras?.nombre || "", leftMargin, yPos, rightMargin);
   yPos += lineHeight + 2;
 
-  // Row 3: CANTIDAD | MATERIAL
+  // Fila 3: CANTIDAD | MATERIAL
   drawField("CANTIDAD", albaran.cantidad?.toString() || "", leftMargin, yPos, leftMargin + 60);
-  drawField("MATERIAL", albaran.material || "", 85, yPos, rightMargin);
-
+  drawField("MATERIAL", albaran.material || "",             85,         yPos, rightMargin);
   yPos += lineHeight + 2;
 
-  // Row 4: TRABAJOS REALIZADOS
+  // TRABAJOS REALIZADOS
   doc.setFontSize(8);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(...DARK_COLOR);
@@ -115,30 +126,29 @@ export function generateAlbaranPDF(albaran: AlbaranData): jsPDF {
   }
   yPos += 24;
 
-  // Row 5: ORIGEN
-  drawField("ORIGEN", albaran.origen || "", leftMargin, yPos, rightMargin);
+  // ORIGEN
+  drawField("ORIGEN",  albaran.origen  || "", leftMargin, yPos, rightMargin);
   yPos += lineHeight + 2;
 
-  // Row 6: DESTINO
+  // DESTINO
   drawField("DESTINO", albaran.destino || "", leftMargin, yPos, rightMargin);
   yPos += lineHeight + 2;
 
-  // Row 7: PORTE COMPARTIDO (si aplica)
+  // PORTE COMPARTIDO (si aplica)
   if (albaran.origen_compartido || albaran.destino_compartido) {
-    drawField("PORTE COMP. ORIGEN", albaran.origen_compartido || "", leftMargin, yPos, rightMargin);
+    drawField("PORTE COMP. ORIGEN",  albaran.origen_compartido  || "", leftMargin, yPos, rightMargin);
     yPos += lineHeight + 2;
-
     drawField("PORTE COMP. DESTINO", albaran.destino_compartido || "", leftMargin, yPos, rightMargin);
     yPos += lineHeight + 2;
   }
 
-  // Row 8: HORAS DE ESPERA (si aplica)
+  // HORAS DE ESPERA (si aplica)
   if (albaran.horas_espera !== null && albaran.horas_espera !== undefined) {
     drawField("HORAS DE ESPERA", String(albaran.horas_espera), leftMargin, yPos, rightMargin);
     yPos += lineHeight + 2;
   }
 
-  // Row 9: OBSERVACIONES
+  // OBSERVACIONES
   doc.setFontSize(8);
   doc.setFont("helvetica", "bold");
   doc.setTextColor(...DARK_COLOR);
@@ -169,12 +179,11 @@ export function generateAlbaranPDF(albaran: AlbaranData): jsPDF {
 
   if (albaran.firma_base64) {
     try {
-      doc.addImage(albaran.firma_base64, 'PNG', leftMargin + 5, yPos + 2, 70, 30);
+      doc.addImage(albaran.firma_base64, "PNG", leftMargin + 5, yPos + 2, 70, 30);
     } catch (error) {
       console.error("Error al añadir firma:", error);
     }
   }
-
 
   return doc;
 }

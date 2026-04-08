@@ -26,7 +26,7 @@ export const ClientesList = ({ onEdit }: ClientesListProps) => {
   const fetchClientes = async () => {
     try {
       const { data, error } = await supabase
-        .from('flota_general_clientes' as any)
+        .from('jedutec_clientes' as any)
         .select('*')
         .order('nombre');
 
@@ -48,7 +48,7 @@ export const ClientesList = ({ onEdit }: ClientesListProps) => {
 
     try {
       const { error } = await (supabase
-        .from('flota_general_clientes' as any)
+        .from('jedutec_clientes' as any)
         .delete() as any)
         .eq('id', id);
 

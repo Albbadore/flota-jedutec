@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
+import logoJedutec from "@/assets/logo-jedutec.png";
 import { supabase } from "@/integrations/supabase/externalClient";
 import { useRole } from "@/contexts/RoleContext";
 import { RoleSwitcher } from "@/components/RoleSwitcher";
@@ -76,13 +77,13 @@ const Facturas = () => {
   }, []);
 
   const fetchClientes = async () => {
-    const { data } = await supabase.from('flota_general_clientes' as any).select('*').order('nombre') as any;
+    const { data } = await supabase.from('jedutec_clientes' as any).select('*').order('nombre') as any;
     setClientes(data || []);
   };
 
   const fetchExistingFacturas = async () => {
     const { data: facturasData } = await supabase
-      .from('flota_general_facturas' as any)
+      .from('jedutec_facturas' as any)
       .select('*')
       .order('created_at', { ascending: false }) as any;
     
@@ -94,7 +95,7 @@ const Facturas = () => {
     // Fetch clientes separately
     const clienteIds = [...new Set(facturasData.map((f: any) => f.cliente_id).filter(Boolean))];
     const { data: clientesData } = await supabase
-      .from('flota_general_clientes' as any)
+      .from('jedutec_clientes' as any)
       .select('id, nombre, cif, direccion, telefono, email')
       .in('id', clienteIds) as any;
     
@@ -102,7 +103,7 @@ const Facturas = () => {
     
     const facturasWithClientes = facturasData.map((f: any) => ({
       ...f,
-      flota_general_clientes: clientesMap[f.cliente_id] || null,
+      jedutec_clientes: clientesMap[f.cliente_id] || null,
     }));
     
     setExistingFacturas(facturasWithClientes);
@@ -110,7 +111,7 @@ const Facturas = () => {
 
   const fetchPrecios = async () => {
     const { data } = await supabase
-      .from('flota_general_precios' as any)
+      .from('jedutec_precios' as any)
       .select('*')
       .order('origen') as any;
     setPrecios(data || []);
@@ -119,7 +120,7 @@ const Facturas = () => {
   const fetchAlbaranesWithRelations = async (ids: string[]) => {
     if (ids.length === 0) return [];
     const { data: albs } = await supabase
-      .from('flota_general_albaranes' as any)
+      .from('jedutec_albaranes' as any)
       .select('*')
       .in('id', ids)
       .order('fecha_albaran') as any;
@@ -129,8 +130,8 @@ const Facturas = () => {
     const obraIds = [...new Set(albs.map((a: any) => a.obra_id).filter(Boolean))];
 
     const [clientesRes, obrasRes] = await Promise.all([
-      clienteIds.length > 0 ? supabase.from('flota_general_clientes' as any).select('id, nombre, direccion, telefono').in('id', clienteIds) as any : { data: [] },
-      obraIds.length > 0 ? supabase.from('flota_general_obras' as any).select('id, nombre, direccion').in('id', obraIds) as any : { data: [] },
+      clienteIds.length > 0 ? supabase.from('jedutec_clientes' as any).select('id, nombre, direccion, telefono').in('id', clienteIds) as any : { data: [] },
+      obraIds.length > 0 ? supabase.from('jedutec_obras' as any).select('id, nombre, direccion').in('id', obraIds) as any : { data: [] },
     ]);
 
     const cMap = Object.fromEntries((clientesRes.data || []).map((c: any) => [c.id, c]));
@@ -138,8 +139,8 @@ const Facturas = () => {
 
     return albs.map((a: any) => ({
       ...a,
-      flota_general_clientes: cMap[a.cliente_id] || null,
-      flota_general_obras: oMap[a.obra_id] || null,
+      jedutec_clientes: cMap[a.cliente_id] || null,
+      jedutec_obras: oMap[a.obra_id] || null,
     }));
   };
 
@@ -155,30 +156,30 @@ const Facturas = () => {
 
     // Check if price exists for this route
     const { data: existing } = await supabase
-      .from('flota_general_precios' as any)
+      .from('jedutec_precios' as any)
       .select('id')
       .eq('origen', origenUp)
       .eq('destino', destinoUp)
       .maybeSingle() as any;
 
     if (existing) {
-      await (supabase.from('flota_general_precios' as any).update(priceData) as any).eq('id', existing.id);
+      await (supabase.from('jedutec_precios' as any).update(priceData) as any).eq('id', existing.id);
     } else {
-      await (supabase.from('flota_general_precios' as any).insert({ origen: origenUp, destino: destinoUp, ...priceData }) as any);
+      await (supabase.from('jedutec_precios' as any).insert({ origen: origenUp, destino: destinoUp, ...priceData }) as any);
     }
 
     // Handle inverse route
     const { data: inverseExists } = await supabase
-      .from('flota_general_precios' as any)
+      .from('jedutec_precios' as any)
       .select('id')
       .eq('origen', destinoUp)
       .eq('destino', origenUp)
       .maybeSingle() as any;
 
     if (inverseExists) {
-      await (supabase.from('flota_general_precios' as any).update(priceData) as any).eq('id', inverseExists.id);
+      await (supabase.from('jedutec_precios' as any).update(priceData) as any).eq('id', inverseExists.id);
     } else {
-      await (supabase.from('flota_general_precios' as any).insert({ origen: destinoUp, destino: origenUp, ...priceData }) as any);
+      await (supabase.from('jedutec_precios' as any).insert({ origen: destinoUp, destino: origenUp, ...priceData }) as any);
     }
   };
 
@@ -192,14 +193,14 @@ const Facturas = () => {
     try {
       const mes = parseInt(selectedMes);
       const anio = parseInt(selectedAnio);
-      const { data: cliente } = await supabase.from('flota_general_clientes' as any).select('*').eq('id', selectedCliente).single() as any;
+      const { data: cliente } = await supabase.from('jedutec_clientes' as any).select('*').eq('id', selectedCliente).single() as any;
       setClienteData(cliente);
 
       const startDate = `${anio}-${String(mes).padStart(2, '0')}-01`;
       const endDate = mes === 12 ? `${anio + 1}-01-01` : `${anio}-${String(mes + 1).padStart(2, '0')}-01`;
 
       const { data: albaranes } = await supabase
-        .from('flota_general_albaranes' as any)
+        .from('jedutec_albaranes' as any)
         .select('*')
         .eq('cliente_id', selectedCliente)
         .gte('fecha_albaran', startDate)
@@ -211,7 +212,7 @@ const Facturas = () => {
       let obrasMap: Record<string, any> = {};
       if (obraIds.length > 0) {
         const { data: obrasData } = await supabase
-          .from('flota_general_obras' as any)
+          .from('jedutec_obras' as any)
           .select('id, nombre')
           .in('id', obraIds) as any;
         obrasMap = Object.fromEntries((obrasData || []).map((o: any) => [o.id, o]));
@@ -220,7 +221,7 @@ const Facturas = () => {
       // Attach obra names
       const albaranesWithObras = (albaranes || []).map((a: any) => ({
         ...a,
-        flota_general_obras: obrasMap[a.obra_id] || null,
+        jedutec_obras: obrasMap[a.obra_id] || null,
       }));
 
       if (!albaranesWithObras || albaranesWithObras.length === 0) {
@@ -229,7 +230,7 @@ const Facturas = () => {
         return;
       }
 
-      const { data: preciosData } = await supabase.from('flota_general_precios' as any).select('*') as any;
+      const { data: preciosData } = await supabase.from('jedutec_precios' as any).select('*') as any;
       const preciosMap = new Map();
       (preciosData || []).forEach((p: any) => preciosMap.set(`${p.origen}|${p.destino}`, p));
 
@@ -241,7 +242,7 @@ const Facturas = () => {
         const precioExistente = preciosMap.get(key);
         const precio = precioExistente?.precio || 0;
         const cant = alb.cantidad || 1;
-        const obraNombre = alb.flota_general_obras?.nombre || '';
+        const obraNombre = alb.jedutec_obras?.nombre || '';
         const tieneCompartido = !!(alb.origen_compartido && alb.destino_compartido);
 
         let precioCompartido = 0;
@@ -353,7 +354,7 @@ const Facturas = () => {
       }
 
       const { data: factura, error: facturaError } = await (supabase
-        .from('flota_general_facturas' as any)
+        .from('jedutec_facturas' as any)
         .insert({ numero_factura: numeroFactura, cliente_id: selectedCliente, mes, anio, base_imponible: baseImponible, iva_porcentaje: ivaPorcentaje, iva_importe: ivaImporte, total })
         .select().single()) as any;
       if (facturaError) throw facturaError;
@@ -369,7 +370,7 @@ const Facturas = () => {
         return items;
       });
 
-      await (supabase.from('flota_general_factura_lineas' as any).insert(lineasToInsert)) as any;
+      await (supabase.from('jedutec_factura_lineas' as any).insert(lineasToInsert)) as any;
 
       // Fetch full albaran data for PDF appendix
       const albaranIds = lineas.map(l => l.albaran_id);
@@ -394,8 +395,8 @@ const Facturas = () => {
   // ===== HISTORIAL =====
   const handleDeleteFactura = async (facturaId: string) => {
     try {
-      await (supabase.from('flota_general_factura_lineas' as any).delete() as any).eq('factura_id', facturaId);
-      const { error } = await (supabase.from('flota_general_facturas' as any).delete() as any).eq('id', facturaId);
+      await (supabase.from('jedutec_factura_lineas' as any).delete() as any).eq('factura_id', facturaId);
+      const { error } = await (supabase.from('jedutec_facturas' as any).delete() as any).eq('id', facturaId);
       if (error) throw error;
       toast.success("Factura eliminada");
       fetchExistingFacturas();
@@ -407,7 +408,7 @@ const Facturas = () => {
 
   const handleEditFactura = async (factura: any) => {
     const { data: lineasData } = await supabase
-      .from('flota_general_factura_lineas' as any)
+      .from('jedutec_factura_lineas' as any)
       .select('*')
       .eq('factura_id', factura.id)
       .order('created_at') as any;
@@ -430,13 +431,13 @@ const Facturas = () => {
       const newIva = newBase * 0.21;
       const newTotal = newBase + newIva;
 
-      const { error: fError } = await (supabase.from('flota_general_facturas' as any).update({
+      const { error: fError } = await (supabase.from('jedutec_facturas' as any).update({
         base_imponible: newBase, iva_importe: newIva, total: newTotal,
       }) as any).eq('id', editingFactura.id);
       if (fError) throw fError;
 
       for (const l of editLineas) {
-        await (supabase.from('flota_general_factura_lineas' as any).update({
+        await (supabase.from('jedutec_factura_lineas' as any).update({
           precio_unitario: l.precio_unitario, cantidad: l.cantidad, importe: l.importe, descripcion: l.descripcion,
         }) as any).eq('id', l.id);
       }
@@ -450,8 +451,8 @@ const Facturas = () => {
   };
 
   const handleDownloadExistingPDF = async (factura: any) => {
-    const { data: lineasData } = await supabase.from('flota_general_factura_lineas' as any).select('*').eq('factura_id', factura.id).order('created_at') as any;
-    const clienteInfo = factura.flota_general_clientes || {};
+    const { data: lineasData } = await supabase.from('jedutec_factura_lineas' as any).select('*').eq('factura_id', factura.id).order('created_at') as any;
+    const clienteInfo = factura.jedutec_clientes || {};
     
     // Map stored lineas back to PDF format
     const pdfLineas = (lineasData || []).filter((l: any) => !l.es_hora_espera).map((l: any) => {
@@ -502,7 +503,7 @@ const Facturas = () => {
 
     try {
       if (editingPrecio) {
-        await (supabase.from('flota_general_precios' as any).update({
+        await (supabase.from('jedutec_precios' as any).update({
           origen, destino, precio, precio_hora_espera: precioEspera || null, precio_compartido: precioComp || null, updated_at: new Date().toISOString(),
         }) as any).eq('id', editingPrecio.id);
         toast.success("Precio actualizado");
@@ -518,7 +519,7 @@ const Facturas = () => {
   };
 
   const handleDeletePrecio = async (id: string) => {
-    await (supabase.from('flota_general_precios' as any).delete() as any).eq('id', id);
+    await (supabase.from('jedutec_precios' as any).delete() as any).eq('id', id);
     toast.success("Precio eliminado");
     fetchPrecios();
   };
@@ -548,7 +549,9 @@ const Facturas = () => {
         <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-4 shrink-0">
-              <div className="text-2xl font-bold text-primary">Gestión Flota</div>
+              <a href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <img src={logoJedutec} alt="Jedutec" className="h-8 w-auto object-contain" />
+              </a>
             </div>
             <div className="flex items-center gap-1 sm:gap-2 flex-wrap justify-end">
               <a href="/" className="px-3 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary-foreground/10 rounded-md transition-colors">
@@ -758,7 +761,7 @@ const Facturas = () => {
                         {existingFacturas.map((f: any) => (
                           <TableRow key={f.id}>
                             <TableCell className="font-mono">{f.numero_factura}</TableCell>
-                            <TableCell>{f.flota_general_clientes?.nombre}</TableCell>
+                            <TableCell>{f.jedutec_clientes?.nombre}</TableCell>
                             <TableCell>{MESES[(f.mes || 1) - 1]} {f.anio}</TableCell>
                             <TableCell className="text-right">{f.base_imponible?.toFixed(2)} €</TableCell>
                             <TableCell className="text-right">{f.iva_importe?.toFixed(2)} €</TableCell>

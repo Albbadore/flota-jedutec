@@ -13,7 +13,7 @@ interface Obra {
   codigo_oferta: string | null;
   email_contacto: string | null;
   cliente_id: string;
-   flota_general_clientes: {
+   jedutec_clientes: {
     nombre: string;
   } | null;
 }
@@ -31,10 +31,10 @@ export const ObrasList = ({ onEdit }: ObrasListProps) => {
   const fetchObras = async () => {
     try {
       const { data, error } = await supabase
-        .from('flota_general_obras' as any)
+        .from('jedutec_obras' as any)
         .select(`
           *,
-          flota_general_clientes(nombre)
+          jedutec_clientes(nombre)
         `)
         .order('nombre');
 
@@ -56,7 +56,7 @@ export const ObrasList = ({ onEdit }: ObrasListProps) => {
 
     try {
       const { error } = await (supabase
-        .from('flota_general_obras' as any)
+        .from('jedutec_obras' as any)
         .delete() as any)
         .eq('id', id);
 
@@ -110,7 +110,7 @@ export const ObrasList = ({ onEdit }: ObrasListProps) => {
           {obras.map((obra) => (
             <TableRow key={obra.id}>
               <TableCell className="font-medium">{obra.nombre}</TableCell>
-              <TableCell>{obra.flota_general_clientes?.nombre}</TableCell>
+              <TableCell>{obra.jedutec_clientes?.nombre}</TableCell>
               <TableCell>
                 {obra.direccion && (
                   <div className="flex items-center gap-1">

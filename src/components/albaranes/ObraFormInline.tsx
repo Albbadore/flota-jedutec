@@ -27,7 +27,7 @@ export const ObraFormInline = ({ clienteId, onSuccess, onCancel }: ObraFormInlin
 
     try {
       const { error } = await supabase
-        .from('flota_general_obras' as any)
+        .from('jedutec_obras' as any)
         .insert([{
           ...formData,
           cliente_id: clienteId,

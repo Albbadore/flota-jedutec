@@ -209,7 +209,7 @@ const VehiculoPerfil = () => {
     if (registros.length > 0) {
       const ultimo = registros[0];
       const { error } = await (supabase
-        .from("flota_general_mantenimientos" as any)
+        .from("jedutec_mantenimientos" as any)
         .update({ proxima_fecha: fecha } as any) as any)
         .eq("id", ultimo.id);
       if (error) {

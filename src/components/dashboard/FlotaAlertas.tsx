@@ -22,7 +22,7 @@ export function FlotaAlertas() {
         <div className="space-y-3">
           {proximos.map((m: any) => {
             const isITV = m.tipo === "itv";
-            const vehiculo = m.flota_general_vehiculos as any;
+            const vehiculo = m.jedutec_vehiculos as any;
             const diasRestantes = Math.ceil(
               (new Date(m.proxima_fecha).getTime() - Date.now()) / (1000 * 60 * 60 * 24)
             );

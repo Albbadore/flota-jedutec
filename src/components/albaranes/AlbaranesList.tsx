@@ -57,11 +57,11 @@ export function AlbaranesList({ onEdit }: AlbaranesListProps) {
     try {
       const [albaranesRes, clientesRes, obrasRes] = await Promise.all([
         supabase
-          .from('flota_general_albaranes' as any)
+          .from('jedutec_albaranes' as any)
           .select('*')
           .order('created_at', { ascending: false }) as any,
-        supabase.from('flota_general_clientes' as any).select('id, nombre, direccion, telefono').order('nombre') as any,
-        supabase.from('flota_general_obras' as any).select('id, nombre, direccion').order('nombre') as any,
+        supabase.from('jedutec_clientes' as any).select('id, nombre, direccion, telefono').order('nombre') as any,
+        supabase.from('jedutec_obras' as any).select('id, nombre, direccion').order('nombre') as any,
       ]);
 
       if (albaranesRes.error) throw albaranesRes.error;
@@ -150,8 +150,8 @@ export function AlbaranesList({ onEdit }: AlbaranesListProps) {
     const obra = obras.find(o => o.id === albaran.obra_id);
     const pdfData = {
       ...albaran,
-      flota_general_clientes: cliente ? { nombre: cliente.nombre, direccion: (cliente as any).direccion || null, telefono: (cliente as any).telefono || null } : undefined,
-      flota_general_obras: obra ? { nombre: obra.nombre, direccion: (obra as any).direccion || null } : undefined,
+      jedutec_clientes: cliente ? { nombre: cliente.nombre, direccion: (cliente as any).direccion || null, telefono: (cliente as any).telefono || null } : undefined,
+      jedutec_obras: obra ? { nombre: obra.nombre, direccion: (obra as any).direccion || null } : undefined,
     };
     downloadAlbaranPDF(pdfData);
     toast.success("PDF descargado correctamente");

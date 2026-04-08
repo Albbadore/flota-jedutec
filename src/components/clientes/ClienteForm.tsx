@@ -45,7 +45,7 @@ export const ClienteForm = ({ cliente, onSuccess, onCancel }: ClienteFormProps) 
     try {
       if (cliente?.id) {
         const { error } = await supabase
-          .from('flota_general_clientes' as any)
+          .from('jedutec_clientes' as any)
           .update(formData as any)
           .eq('id', cliente.id);
 
@@ -57,7 +57,7 @@ export const ClienteForm = ({ cliente, onSuccess, onCancel }: ClienteFormProps) 
         });
       } else {
         const { error } = await supabase
-          .from('flota_general_clientes' as any)
+          .from('jedutec_clientes' as any)
           .insert([formData] as any);
 
         if (error) throw error;

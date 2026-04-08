@@ -48,7 +48,7 @@ export const ObraForm = ({ obra, onSuccess, onCancel }: ObraFormProps) => {
   const fetchClientes = async () => {
     try {
       const { data, error } = await supabase
-        .from('flota_general_clientes' as any)
+        .from('jedutec_clientes' as any)
         .select('id, nombre')
         .order('nombre');
 
@@ -70,7 +70,7 @@ export const ObraForm = ({ obra, onSuccess, onCancel }: ObraFormProps) => {
     try {
       if (obra?.id) {
         const { error } = await supabase
-          .from('flota_general_obras' as any)
+          .from('jedutec_obras' as any)
           .update(formData as any)
           .eq('id', obra.id);
 
@@ -82,7 +82,7 @@ export const ObraForm = ({ obra, onSuccess, onCancel }: ObraFormProps) => {
         });
       } else {
         const { error } = await supabase
-          .from('flota_general_obras' as any)
+          .from('jedutec_obras' as any)
           .insert([formData] as any);
 
         if (error) throw error;

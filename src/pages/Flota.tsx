@@ -19,7 +19,7 @@ const useTiposVehiculoCustom = () => {
 
   const fetchCustomTipos = async () => {
     const { data } = await supabase
-      .from("flota_general_tipos_vehiculo_custom" as any)
+      .from("jedutec_tipos_vehiculo_custom" as any)
       .select("nombre")
       .order("nombre");
     if (data) setCustomTipos((data as any[]).map((d) => d.nombre));
@@ -27,7 +27,7 @@ const useTiposVehiculoCustom = () => {
 
   const addCustomTipo = async (nombre: string) => {
     const { error } = await supabase
-      .from("flota_general_tipos_vehiculo_custom" as any)
+      .from("jedutec_tipos_vehiculo_custom" as any)
       .insert([{ nombre }] as any);
     if (!error) {
       setCustomTipos((prev) => [...prev, nombre].sort());

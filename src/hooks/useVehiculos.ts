@@ -29,7 +29,7 @@ export function useVehiculos() {
     queryKey: ["vehiculos"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("flota_general_vehiculos" as any)
+        .from("jedutec_vehiculos" as any)
         .select("*")
         .order("matricula");
       if (error) throw error;
@@ -42,7 +42,7 @@ export function useVehiculos() {
   const addVehiculo = useMutation({
     mutationFn: async ({ matricula, tipo }: { matricula: string; tipo: string }) => {
       const { error } = await supabase
-        .from("flota_general_vehiculos" as any)
+        .from("jedutec_vehiculos" as any)
         .insert({ matricula: matricula.trim(), tipo } as any);
       if (error) throw error;
     },
@@ -55,7 +55,7 @@ export function useVehiculos() {
       if (matricula !== undefined) updates.matricula = matricula.trim();
       if (tipo !== undefined) updates.tipo = tipo;
       if (km_actuales !== undefined) updates.km_actuales = km_actuales;
-      const { error } = await (supabase.from("flota_general_vehiculos" as any).update(updates) as any).eq("id", id);
+      const { error } = await (supabase.from("jedutec_vehiculos" as any).update(updates) as any).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["vehiculos"] }),
@@ -63,7 +63,7 @@ export function useVehiculos() {
 
   const removeVehiculo = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await (supabase.from("flota_general_vehiculos" as any).delete() as any).eq("id", id);
+      const { error } = await (supabase.from("jedutec_vehiculos" as any).delete() as any).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["vehiculos"] }),
@@ -79,7 +79,7 @@ export function useMantenimientos(vehiculoId?: string) {
     queryKey: ["mantenimientos", vehiculoId],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("flota_general_mantenimientos" as any)
+        .from("jedutec_mantenimientos" as any)
         .select("*")
         .eq("vehiculo_id", vehiculoId!)
         .order("fecha", { ascending: false });
@@ -91,7 +91,7 @@ export function useMantenimientos(vehiculoId?: string) {
 
   const addMantenimiento = useMutation({
     mutationFn: async (m: Omit<Mantenimiento, "id" | "created_at">) => {
-      const { error } = await supabase.from("flota_general_mantenimientos" as any).insert(m as any);
+      const { error } = await supabase.from("jedutec_mantenimientos" as any).insert(m as any);
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["mantenimientos", vehiculoId] }),
@@ -99,7 +99,7 @@ export function useMantenimientos(vehiculoId?: string) {
 
   const deleteMantenimiento = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await (supabase.from("flota_general_mantenimientos" as any).delete() as any).eq("id", id);
+      const { error } = await (supabase.from("jedutec_mantenimientos" as any).delete() as any).eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["mantenimientos", vehiculoId] }),
@@ -115,7 +115,7 @@ export function useTiposRevisionCustom() {
     queryKey: ["tipos-revision-custom"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("flota_general_tipos_revision_custom" as any)
+        .from("jedutec_tipos_revision_custom" as any)
         .select("*")
         .order("nombre");
       if (error) throw error;
@@ -126,7 +126,7 @@ export function useTiposRevisionCustom() {
   const addTipoCustom = useMutation({
     mutationFn: async (nombre: string) => {
       const { error } = await supabase
-        .from("flota_general_tipos_revision_custom" as any)
+        .from("jedutec_tipos_revision_custom" as any)
         .insert({ nombre: nombre.trim() } as any);
       if (error) throw error;
     },
@@ -145,8 +145,8 @@ export function useProximosMantenimientos() {
       limite.setDate(limite.getDate() + 30);
 
       const { data, error } = await supabase
-        .from("flota_general_mantenimientos" as any)
-        .select("*, flota_general_vehiculos(matricula, tipo)")
+        .from("jedutec_mantenimientos" as any)
+        .select("*, jedutec_vehiculos(matricula, tipo)")
         .not("proxima_fecha", "is", null)
         .gte("proxima_fecha", hoy.toISOString().split("T")[0])
         .lte("proxima_fecha", limite.toISOString().split("T")[0])

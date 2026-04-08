@@ -44,7 +44,7 @@ export function CatalogoInput({ tipo, value, onChange, placeholder, className }:
 
   const fetchOpciones = async () => {
     const { data } = await supabase
-      .from("flota_general_catalogo")
+      .from("jedutec_catalogo")
       .select("id, valor")
       .eq("tipo", tipo)
       .order("valor");
@@ -55,7 +55,7 @@ export function CatalogoInput({ tipo, value, onChange, placeholder, className }:
     e.stopPropagation();
     e.preventDefault();
     const { error } = await supabase
-      .from("flota_general_catalogo")
+      .from("jedutec_catalogo")
       .delete()
       .eq("id", id);
     if (!error) {
